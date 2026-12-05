@@ -961,22 +961,27 @@ footer a:hover {
   flex-direction: column;
   gap: 0.16rem;
   max-width: none;
+  padding: 0.45rem 0.55rem;
+  border-radius: 0.65rem;
+  background: rgba(0, 200, 255, 0.16);
+  border: 1px solid rgba(78, 227, 255, 0.5);
+  box-shadow: 0 0 18px rgba(0, 200, 255, 0.16);
 }
 
 .bgm-notice-lead {
   display: block;
-  font-size: 0.62rem;
+  font-size: 0.66rem;
   font-weight: 700;
-  color: var(--cream);
+  color: #4ee3ff;
   line-height: 1.45;
   letter-spacing: -0.01em;
 }
 
 .bgm-notice-sub {
   display: block;
-  font-size: 0.54rem;
+  font-size: 0.56rem;
   font-weight: 400;
-  color: var(--muted);
+  color: #b4f6ff;
   line-height: 1.45;
   letter-spacing: -0.01em;
 }
@@ -1057,12 +1062,16 @@ footer a:hover {
     max-width: none;
   }
 
+  .bgm-notice {
+    padding: 0.38rem 0.45rem;
+  }
+
   .bgm-notice-lead {
-    font-size: 0.58rem;
+    font-size: 0.62rem;
   }
 
   .bgm-notice-sub {
-    font-size: 0.5rem;
+    font-size: 0.54rem;
   }
 
   .bgm-toggle {
