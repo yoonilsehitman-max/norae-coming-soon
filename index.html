@@ -269,6 +269,33 @@
     <p class="copy">© 주식회사 정연엔터테인먼트</p>
   </footer>
 
+
+  <aside class="bgm-widget" data-i18n-aria="bgmAria" aria-label="배경 음악">
+    <audio id="bgm-audio" preload="auto" loop playsinline>
+      <source src="assets/bgm.mp3" type="audio/mpeg">
+      <source src="assets/bgm.m4a" type="audio/mp4">
+    </audio>
+    <div class="bgm-info">
+      <p class="bgm-title">고백송 ver 2.1.7</p>
+      <ul class="bgm-credits">
+        <li><span data-i18n="creditLyric">작사</span>: BassAce</li>
+        <li><span data-i18n="creditCompose">작곡</span>: BassAce</li>
+        <li><span data-i18n="creditArrange">편곡</span>: BassAce</li>
+        <li><span data-i18n="creditVocal">노래</span>: BassAce</li>
+      </ul>
+    </div>
+    <button type="button" class="bgm-toggle" id="bgm-toggle" aria-pressed="true" aria-controls="bgm-audio">
+      <svg class="icon-speaker" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path fill="currentColor" d="M4.5 9.5v5h3.2L12 18.7V5.3L7.7 9.5H4.5zm9.2-1.2v7.4a4.6 4.6 0 0 0 0-7.4zm2.3-2.4v12a7 7 0 0 0 0-12z"/>
+      </svg>
+      <svg class="icon-muted" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path fill="currentColor" d="M4.5 9.5v5h3.2L12 18.7V5.3L7.7 9.5H4.5zm15.2.1-1.4-1.4-2 2-2-2-1.4 1.4 2 2-2 2 1.4 1.4 2-2 2 2 1.4-1.4-2-2 2-2z"/>
+      </svg>
+      <span class="label-on" data-i18n="bgmOff">BGM 끄기</span>
+      <span class="label-off" data-i18n="bgmOn">BGM 켜기</span>
+    </button>
+  </aside>
+
   <script src="assets/i18n.js"></script>
   <script src="assets/main.js" defer></script>
 </body>

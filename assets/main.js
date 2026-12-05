@@ -65,3 +65,152 @@
     }
   });
 })();
+
+(function () {
+  var audio = document.getElementById("bgm-audio");
+  var btn = document.getElementById("bgm-toggle");
+  var widget = document.querySelector(".bgm-widget");
+  if (!audio || !btn || !widget) return;
+
+  var KEY = "norae-bgm-muted";
+  var TARGET_VOL = 0.35;
+  var FADE_MS = 1400;
+  var fadeRaf = 0;
+  var unlockAttached = false;
+
+  audio.loop = true;
+  audio.setAttribute("loop", "");
+
+  function prefersReduce() {
+    try {
+      return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function readMuted() {
+    try {
+      return localStorage.getItem(KEY) === "1";
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function writeMuted(muted) {
+    try {
+      localStorage.setItem(KEY, muted ? "1" : "0");
+    } catch (e) {}
+  }
+
+  function syncUi(muted) {
+    widget.classList.toggle("is-muted", muted);
+    btn.setAttribute("aria-pressed", muted ? "false" : "true");
+  }
+
+  function cancelFade() {
+    if (fadeRaf) {
+      cancelAnimationFrame(fadeRaf);
+      fadeRaf = 0;
+    }
+  }
+
+  function fadeIn() {
+    cancelFade();
+    if (prefersReduce()) {
+      audio.volume = TARGET_VOL;
+      return;
+    }
+    audio.volume = 0;
+    var start = performance.now();
+    function step(now) {
+      var t = Math.min(1, (now - start) / FADE_MS);
+      audio.volume = TARGET_VOL * t;
+      if (t < 1) fadeRaf = requestAnimationFrame(step);
+      else fadeRaf = 0;
+    }
+    fadeRaf = requestAnimationFrame(step);
+  }
+
+  function tryPlay() {
+    if (readMuted()) return Promise.resolve(false);
+    try {
+      audio.loop = true;
+      audio.volume = 0;
+      var playPromise = audio.play();
+      if (!playPromise || typeof playPromise.then !== "function") {
+        fadeIn();
+        syncUi(false);
+        return Promise.resolve(true);
+      }
+      return playPromise.then(function () {
+        fadeIn();
+        syncUi(false);
+        return true;
+      }).catch(function () {
+        return false;
+      });
+    } catch (e) {
+      return Promise.resolve(false);
+    }
+  }
+
+  function detachUnlock() {
+    if (!unlockAttached) return;
+    unlockAttached = false;
+    ["pointerdown", "click", "touchstart", "keydown", "scroll", "wheel"].forEach(function (ev) {
+      window.removeEventListener(ev, onUnlock, true);
+    });
+  }
+
+  function onUnlock() {
+    tryPlay().then(function (ok) {
+      if (ok) detachUnlock();
+    });
+  }
+
+  function armUnlock() {
+    if (unlockAttached || readMuted()) return;
+    unlockAttached = true;
+    ["pointerdown", "click", "touchstart", "keydown", "scroll", "wheel"].forEach(function (ev) {
+      window.addEventListener(ev, onUnlock, { capture: true, passive: true });
+    });
+  }
+
+  audio.addEventListener("ended", function () {
+    if (readMuted()) return;
+    try {
+      audio.currentTime = 0;
+    } catch (e) {}
+    audio.loop = true;
+    audio.play().catch(function () {});
+  });
+
+  btn.addEventListener("click", function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!readMuted()) {
+      cancelFade();
+      audio.pause();
+      writeMuted(true);
+      syncUi(true);
+      detachUnlock();
+    } else {
+      writeMuted(false);
+      syncUi(false);
+      tryPlay().then(function (ok) {
+        if (!ok) armUnlock();
+      });
+    }
+  });
+
+  if (readMuted()) {
+    syncUi(true);
+    audio.pause();
+  } else {
+    syncUi(false);
+    tryPlay().then(function (ok) {
+      if (!ok) armUnlock();
+    });
+  }
+})();
