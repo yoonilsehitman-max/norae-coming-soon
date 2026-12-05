@@ -10,6 +10,7 @@ window.NORAE_I18N = {
     highlightsAria: "핵심 안내",
     royaltyKicker: "로열티",
     royalty: "창작자 로열티 40% 예정",
+    royaltyPlan: "노래(norae.ai)에서 작곡한 AI 음악을 청취자들이 들으면, 청취에 따라 매달 40%의 로열티를 지급합니다.",
     legalKicker: "등록",
     legalTitle: "문화체육관광부 등록 완료",
     legalBody: "문체부에 등록된 합법 플랫폼입니다.",
@@ -25,7 +26,15 @@ window.NORAE_I18N = {
     contact: "문의",
     cardKicker: "명함",
     cardTitle: "문의",
-    cardAlt: "주식회사 정연엔터테인먼트 대표이사 토마스리 명함"
+    cardAlt: "주식회사 정연엔터테인먼트 대표이사 토마스리 명함",
+    gamesKicker: "게임",
+    gamesTitle: "게임",
+    lblCeo: "Representative",
+    lblWebmaster: "Website manager",
+    lblBizNo: "Business registration no.",
+    lblPhone: "Tel",
+    lblEmail: "Email",
+    lblAddress: "Address"
   },
   en: {
     htmlLang: "en",
@@ -38,6 +47,7 @@ window.NORAE_I18N = {
     highlightsAria: "Highlights",
     royaltyKicker: "Royalty",
     royalty: "Creators' royalty planned at 40%",
+    royaltyPlan: "When listeners listen to AI music composed on norae.ai, we plan to pay a 40% royalty every month based on listening.",
     legalKicker: "Registered",
     legalTitle: "Registered with the Ministry of Culture, Sports and Tourism",
     legalBody: "A legal platform registered with Korea's Ministry of Culture, Sports and Tourism (MCST).",
@@ -53,7 +63,15 @@ window.NORAE_I18N = {
     contact: "Contact",
     cardKicker: "Business card",
     cardTitle: "Contact",
-    cardAlt: "Business card of Thomas Lee, CEO of Jeongyeon Entertainment Co., Ltd."
+    cardAlt: "Business card of Thomas Lee, CEO of Jeongyeon Entertainment Co., Ltd.",
+    gamesKicker: "Games",
+    gamesTitle: "Games",
+    lblCeo: "Representative",
+    lblWebmaster: "Website manager",
+    lblBizNo: "Business registration no.",
+    lblPhone: "Tel",
+    lblEmail: "Email",
+    lblAddress: "Address"
   },
   zh: {
     htmlLang: "zh-Hans",
@@ -66,6 +84,7 @@ window.NORAE_I18N = {
     highlightsAria: "核心说明",
     royaltyKicker: "版税",
     royalty: "创作者版税预定为 40%",
+    royaltyPlan: "听众收听在 norae.ai 创作的 AI 音乐时，公司计划根据收听情况每月支付 40% 的版税。",
     legalKicker: "登记",
     legalTitle: "已在韩国文化体育观光部完成登记",
     legalBody: "已在韩国文化体育观光部登记的合法平台。",
@@ -81,7 +100,15 @@ window.NORAE_I18N = {
     contact: "联系",
     cardKicker: "名片",
     cardTitle: "联系",
-    cardAlt: "주식회사 정연엔터테인먼트 代表理事托马斯·李的名片"
+    cardAlt: "주식회사 정연엔터테인먼트 代表理事托马斯·李的名片",
+    gamesKicker: "游戏",
+    gamesTitle: "游戏",
+    lblCeo: "代表人",
+    lblWebmaster: "网站管理员",
+    lblBizNo: "营业登记号",
+    lblPhone: "电话",
+    lblEmail: "邮箱",
+    lblAddress: "地址"
   },
   ja: {
     htmlLang: "ja",
@@ -94,6 +121,7 @@ window.NORAE_I18N = {
     highlightsAria: "ハイライト",
     royaltyKicker: "ロイヤリティ",
     royalty: "クリエイター・ロイヤリティは40%を予定",
+    royaltyPlan: "norae.aiで作られたAI音楽をリスナーが聴いた場合、聴取に応じて毎月40%のロイヤリティを支払う方針です。",
     legalKicker: "登録",
     legalTitle: "韓国文化体育観光部への登録完了",
     legalBody: "韓国文化体育観光部に登録された合法プラットフォームです。",
@@ -109,7 +137,15 @@ window.NORAE_I18N = {
     contact: "お問い合わせ",
     cardKicker: "名刺",
     cardTitle: "お問い合わせ",
-    cardAlt: "주식회사 정연엔터테인먼트 代表理事トーマス・リーの名刺"
+    cardAlt: "주식회사 정연엔터테인먼트 代表理事トーマス・リーの名刺",
+    gamesKicker: "ゲーム",
+    gamesTitle: "ゲーム",
+    lblCeo: "代表者",
+    lblWebmaster: "ホームページ管理者",
+    lblBizNo: "事業者登録番号",
+    lblPhone: "電話",
+    lblEmail: "メール",
+    lblAddress: "住所"
   },
   es: {
     htmlLang: "es",
@@ -122,6 +158,7 @@ window.NORAE_I18N = {
     highlightsAria: "Puntos clave",
     royaltyKicker: "Regalías",
     royalty: "Regalías para creadores previstas del 40%",
+    royaltyPlan: "Cuando los oyentes escuchen música de IA compuesta en norae.ai, planeamos pagar un 40% de regalías cada mes según la escucha.",
     legalKicker: "Registro",
     legalTitle: "Registro completado ante el Ministerio de Cultura, Deportes y Turismo",
     legalBody: "Plataforma legal registrada ante el Ministerio de Cultura, Deportes y Turismo de Corea.",
@@ -137,7 +174,15 @@ window.NORAE_I18N = {
     contact: "Contacto",
     cardKicker: "Tarjeta de visita",
     cardTitle: "Contacto",
-    cardAlt: "Tarjeta de visita de Thomas Lee, director representante de Jeongyeon Entertainment"
+    cardAlt: "Tarjeta de visita de Thomas Lee, director representante de Jeongyeon Entertainment",
+    gamesKicker: "Juegos",
+    gamesTitle: "Juegos",
+    lblCeo: "Representante",
+    lblWebmaster: "Administrador del sitio",
+    lblBizNo: "N.º de registro",
+    lblPhone: "Tel.",
+    lblEmail: "Correo",
+    lblAddress: "Dirección"
   }
 };
 

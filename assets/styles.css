@@ -606,6 +606,166 @@ a:focus-visible {
   }
 }
 
+.royalty-banner {
+  max-width: var(--max);
+  margin: 0 auto 3.2rem;
+  padding: 1.6rem 1.4rem 1.7rem;
+  width: calc(100% - 2.5rem);
+  text-align: center;
+  background: var(--card);
+  border: 1px solid rgba(226, 195, 122, 0.35);
+  border-radius: 1.15rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28), 0 0 40px rgba(226, 195, 122, 0.06);
+}
+
+.royalty-banner .kicker {
+  margin-bottom: 0.7rem;
+}
+
+.royalty-statement {
+  margin: 0 auto;
+  max-width: 40rem;
+  font-size: clamp(1.05rem, 2.3vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.6;
+  text-wrap: balance;
+  color: var(--cream);
+}
+
+.games {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 1.25rem 4.5rem;
+  text-align: left;
+}
+
+.games > h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+}
+
+.game-grid {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: 1fr;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.game-card:hover {
+  color: inherit;
+  transform: translateY(-4px);
+  border-color: rgba(226, 195, 122, 0.4);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
+}
+
+.game-card picture,
+.game-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #12121a;
+}
+
+.game-card h3 {
+  margin: 0;
+  padding: 0.95rem 1rem 1.1rem;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.game-card h3 span {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.company-info {
+  max-width: 36rem;
+  margin: 0.4rem auto 1.4rem;
+  text-align: left;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.company-info .legal-name {
+  margin: 0 0 0.7rem;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--cream);
+}
+
+.company-info ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.company-info li {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 32%) 1fr;
+  gap: 0.6rem;
+  align-items: start;
+}
+
+.company-info .lbl {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.company-info .lbl i {
+  display: block;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  opacity: 0.85;
+}
+
+.company-info a {
+  color: var(--cream);
+}
+
+.company-info li > span:last-child {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+
+@media (min-width: 700px) {
+  .game-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 980px) {
+  .game-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
 footer {
   max-width: var(--max);
   margin: 0 auto;
@@ -682,6 +842,16 @@ footer a:hover {
   .biz-card {
     transform: none;
     border-radius: 0.85rem;
+  }
+
+  .company-info li {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+
+  .royalty-banner {
+    width: calc(100% - 2.5rem);
+    padding: 1.3rem 1.1rem 1.4rem;
   }
 }
 
