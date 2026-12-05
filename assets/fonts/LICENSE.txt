@@ -1,0 +1,3 @@
+Syne is licensed under the SIL Open Font License 1.1 (https://scripts.sil.org/OFL).
+Noto Sans CJK is licensed under the SIL Open Font License 1.1.
+These are subsetted copies for the norae.ai coming-soon page.
