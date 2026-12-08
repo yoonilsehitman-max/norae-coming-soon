@@ -933,7 +933,7 @@ footer a:hover {
 }
 
 .bgm-title {
-  margin: 0 0 0.28rem;
+  margin: 0;
   font-family: Syne, var(--body);
   font-size: 0.8rem;
   font-weight: 700;
@@ -1047,7 +1047,7 @@ footer a:hover {
 
   .bgm-title {
     font-size: 0.72rem;
-    margin-bottom: 0.15rem;
+    margin-bottom: 0;
   }
 
   .bgm-credits {

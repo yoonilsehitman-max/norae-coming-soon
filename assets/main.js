@@ -67,53 +67,10 @@
 })();
 
 (function () {
-  var TRACKS = [
-    {
-      title: "고백송 ver 2.1.7",
-      lyric: "BassAce",
-      compose: "BassAce",
-      arrange: "BassAce",
-      vocal: "BassAce",
-      mp3: "assets/bgm-1.mp3",
-      m4a: "assets/bgm-1.m4a"
-    },
-    {
-      title: "횡단보도에서",
-      lyric: "BassAce",
-      compose: "BassAce",
-      arrange: "BassAce",
-      vocal: "BassAce",
-      mp3: "assets/bgm-2.mp3",
-      m4a: "assets/bgm-2.m4a"
-    },
-    {
-      title: "Persona",
-      lyric: "임유주",
-      compose: "BassAce",
-      arrange: "BassAce",
-      vocal: "BassAce",
-      mp3: "assets/bgm-3.mp3",
-      m4a: "assets/bgm-3.m4a"
-    },
-    {
-      title: "밀린 일기",
-      lyric: "BassAce",
-      compose: "BassAce",
-      arrange: "BassAce",
-      vocal: "BassAce",
-      mp3: "assets/bgm-4.mp3",
-      m4a: "assets/bgm-4.m4a"
-    },
-    {
-      title: "마음의 준비 2026",
-      lyric: "BassAce",
-      compose: "BassAce",
-      arrange: "BassAce",
-      vocal: "BassAce",
-      mp3: "assets/bgm-5.mp3",
-      m4a: "assets/bgm-5.m4a"
-    }
-  ];
+  var TRACK = {
+    title: "백허그",
+    mp3: "assets/backhug.mp3"
+  };
 
   var audio = document.getElementById("bgm-audio");
   var btn = document.getElementById("bgm-toggle");
@@ -126,12 +83,9 @@
   var FADE_MS = 1400;
   var fadeRaf = 0;
   var unlockAttached = false;
-  var index = 0;
-  var preloader = null;
-  var readyHandler = null;
 
-  audio.loop = false;
-  audio.removeAttribute("loop");
+  audio.loop = true;
+  audio.setAttribute("loop", "");
 
   function prefersReduce() {
     try {
@@ -184,76 +138,10 @@
     fadeRaf = requestAnimationFrame(step);
   }
 
-  function syncCredits(track) {
-    titleEl.textContent = track.title;
-    widget.querySelectorAll("[data-credit]").forEach(function (el) {
-      var key = el.getAttribute("data-credit");
-      if (key && track[key] != null) el.textContent = track[key];
-    });
-  }
-
-  function setSources(track) {
-    while (audio.firstChild) audio.removeChild(audio.firstChild);
-    [
-      { src: track.mp3, type: "audio/mpeg" },
-      { src: track.m4a, type: "audio/mp4" }
-    ].forEach(function (item) {
-      var source = document.createElement("source");
-      source.src = item.src;
-      source.type = item.type;
-      audio.appendChild(source);
-    });
-  }
-
-  function preloadNext() {
-    var next = TRACKS[(index + 1) % TRACKS.length];
-    if (!next) return;
-    if (!preloader) {
-      preloader = new Audio();
-      preloader.preload = "auto";
-    }
-    if (preloader.getAttribute("data-src") === next.mp3) return;
-    preloader.setAttribute("data-src", next.mp3);
-    preloader.src = next.mp3;
-  }
-
-  function clearReadyHandler() {
-    if (!readyHandler) return;
-    audio.removeEventListener("canplay", readyHandler);
-    readyHandler = null;
-  }
-
-  function loadTrack(i, autoplay, fade) {
-    index = ((i % TRACKS.length) + TRACKS.length) % TRACKS.length;
-    var track = TRACKS[index];
-    syncCredits(track);
-    clearReadyHandler();
-    audio.loop = false;
-    audio.removeAttribute("loop");
-    setSources(track);
-    if (autoplay && !readMuted()) {
-      readyHandler = function () {
-        clearReadyHandler();
-        if (readMuted()) return;
-        if (fade) fadeIn();
-        else {
-          cancelFade();
-          audio.volume = TARGET_VOL;
-        }
-        audio.play().catch(function () {
-          armUnlock();
-        });
-      };
-      audio.addEventListener("canplay", readyHandler);
-    }
-    audio.load();
-    preloadNext();
-  }
-
   function tryPlay() {
     if (readMuted()) return Promise.resolve(false);
     try {
-      audio.loop = false;
+      audio.loop = true;
       audio.volume = 0;
       var playPromise = audio.play();
       if (!playPromise || typeof playPromise.then !== "function") {
@@ -297,7 +185,11 @@
 
   audio.addEventListener("ended", function () {
     if (readMuted()) return;
-    loadTrack(index + 1, true, false);
+    audio.loop = true;
+    audio.currentTime = 0;
+    audio.play().catch(function () {
+      armUnlock();
+    });
   });
 
   btn.addEventListener("click", function (e) {
@@ -318,8 +210,7 @@
     }
   });
 
-  syncCredits(TRACKS[index]);
-  preloadNext();
+  titleEl.textContent = TRACK.title;
 
   if (readMuted()) {
     syncUi(true);
